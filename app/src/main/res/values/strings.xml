@@ -91,6 +91,10 @@
     <string name="downloads_status_failed">Failed</string>
     <string name="downloads_status_done">Done · %1$s</string>
     <string name="downloads_item_description">%1$s, %2$s</string>
+    <string name="download_duplicate_title">Already downloading</string>
+    <string name="download_duplicate_message">%1$s is already being downloaded.</string>
+    <string name="download_duplicate_again">Download again</string>
+    <string name="download_duplicate_show">Show downloads</string>
 
     <!-- Desktop shortcuts -->
     <string name="desktop_shortcuts_title">Desktop shortcuts</string>

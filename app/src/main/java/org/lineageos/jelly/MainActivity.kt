@@ -577,8 +577,24 @@ class MainActivity : WebViewExtActivity(), SharedPreferences.OnSharedPreferenceC
         url: String?,
         userAgent: String?,
         fileName: String,
+        evenIfRunning: Boolean = false,
     ) {
         if (url == null) return
+        // Starting the same download twice gives two downloads of the same file: ask first.
+        if (!evenIfRunning && Downloads.activeFor(this, url) != null) {
+            AlertDialog.Builder(this)
+                .setTitle(R.string.download_duplicate_title)
+                .setMessage(getString(R.string.download_duplicate_message, fileName))
+                .setPositiveButton(R.string.download_duplicate_again) { _, _ ->
+                    fetchFile(url, userAgent, fileName, evenIfRunning = true)
+                }
+                .setNeutralButton(R.string.download_duplicate_show) { _, _ ->
+                    startActivity(Intent(this, DownloadsActivity::class.java))
+                }
+                .setNegativeButton(R.string.dismiss, null)
+                .show()
+            return
+        }
         Downloads.enqueue(this, url, userAgent, fileName)
     }
 
