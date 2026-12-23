@@ -71,6 +71,27 @@
     <!-- Download dialog: button that starts the download -->
     <string name="download_positive">Download</string>
 
+    <!-- Downloads screen -->
+    <string name="downloads_title">Downloads</string>
+    <string name="downloads_empty">No downloads yet</string>
+    <string name="downloads_cancel">Cancel</string>
+    <string name="downloads_retry">Retry</string>
+    <string name="downloads_delete">Delete</string>
+    <string name="downloads_delete_title">Delete download?</string>
+    <string name="downloads_delete_message">%1$s will be removed from this list and deleted from your phone.</string>
+    <string name="downloads_open_failed">No app can open this file</string>
+    <string name="downloads_retry_failed">Couldn\'t start the download again</string>
+    <string name="downloads_status_running">%1$s of %2$s · %3$d%%</string>
+    <string name="downloads_status_running_unknown">%1$s downloaded</string>
+    <string name="downloads_status_pending">Waiting to start</string>
+    <string name="downloads_status_waiting_network">Waiting for a network connection</string>
+    <string name="downloads_status_waiting_wifi">Waiting for Wi-Fi</string>
+    <string name="downloads_status_waiting_retry">Connection lost, retrying soon</string>
+    <string name="downloads_status_paused">Paused</string>
+    <string name="downloads_status_failed">Failed</string>
+    <string name="downloads_status_done">Done · %1$s</string>
+    <string name="downloads_item_description">%1$s, %2$s</string>
+
     <!-- Desktop shortcuts -->
     <string name="desktop_shortcuts_title">Desktop shortcuts</string>
 
