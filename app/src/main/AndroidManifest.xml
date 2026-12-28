@@ -23,6 +23,9 @@
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
     <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- Lets the download manager run Jelly's downloads as user-initiated jobs, which are not
+         stopped after the usual job time limit. -->
+    <uses-permission android:name="android.permission.RUN_USER_INITIATED_JOBS" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE"
         android:minSdkVersion="34" />
@@ -84,6 +87,20 @@
             android:name=".favorite.FavoriteActivity"
             android:label="@string/favorite_title"
             android:theme="@style/Theme.Jelly.NoActionBar" />
+
+        <activity
+            android:name=".downloads.DownloadsActivity"
+            android:label="@string/downloads_title"
+            android:theme="@style/Theme.Jelly.NoActionBar" />
+
+        <!-- Opens the downloads when a running download's notification is tapped. -->
+        <receiver
+            android:name=".downloads.NotificationClickReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.DOWNLOAD_NOTIFICATION_CLICKED" />
+            </intent-filter>
+        </receiver>
 
         <activity
             android:name=".SettingsActivity"
